@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Timar_Miruna_lab2.Data;
-using Timar_Miruna_Lab2.Models;
+using Timar_Miruna_lab2.Models;
 
 namespace Timar_Miruna_lab2.Models
 {

@@ -1,29 +1,49 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
+﻿using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Timar_Miruna_lab2.Data;
 using Timar_Miruna_lab2.Models;
+using Timar_Miruna_lab2.ViewModels;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace Timar_Miruna_lab2.Pages.Categories
 {
     public class IndexModel : PageModel
     {
-        private readonly Timar_Miruna_lab2.Data.Timar_Miruna_lab2Context _context;
+        private readonly Timar_Miruna_lab2Context _context;
 
-        public IndexModel(Timar_Miruna_lab2.Data.Timar_Miruna_lab2Context context)
+        public IndexModel(Timar_Miruna_lab2Context context)
         {
             _context = context;
         }
 
-        public IList<Category> Category { get;set; } = default!;
+        public CategoryIndexData CategoryData { get; set; }
+        public int CategoryID { get; set; }
 
-        public async Task OnGetAsync()
+        public async Task OnGetAsync(int? id)
         {
-            Category = await _context.Category.ToListAsync();
+            CategoryData = new CategoryIndexData();
+            CategoryData.Categories = await _context.Category
+                .Include(c => c.BookCategories)
+                    .ThenInclude(bc => bc.Book)
+                        .ThenInclude(b => b.Author)
+                .OrderBy(c => c.CategoryName)
+                .AsNoTracking()
+                .ToListAsync();
+
+            if (id != null)
+            {
+                CategoryID = id.Value;
+                var category = CategoryData.Categories
+                    .FirstOrDefault(c => c.ID == id.Value);
+                if (category != null)
+                {
+                    CategoryData.Books = category.BookCategories
+                        .Select(bc => bc.Book)
+                        .ToList();
+                }
+            }
         }
     }
 }
+

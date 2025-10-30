@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Timar_Miruna_lab2.Models;
 
-namespace Timar_Miruna_Lab2.Models
+namespace Timar_Miruna_lab2.Models
 {
     public class Book
     {

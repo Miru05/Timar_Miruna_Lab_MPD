@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Timar_Miruna_lab2.Data;
 using Timar_Miruna_lab2.Models;
-using Timar_Miruna_Lab2.Models;
+using Timar_Miruna_lab2.Models;
 
 namespace Timar_Miruna_lab2.Pages.Books
 {

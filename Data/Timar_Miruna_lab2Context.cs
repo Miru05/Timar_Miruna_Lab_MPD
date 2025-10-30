@@ -14,9 +14,11 @@ namespace Timar_Miruna_lab2.Data
         {
         }
 
-        public DbSet<Timar_Miruna_Lab2.Models.Book> Book { get; set; } = default!;
+        public DbSet<Timar_Miruna_lab2.Models.Book> Book { get; set; } = default!;
         public DbSet<Timar_Miruna_lab2.Models.Publisher> Publisher { get; set; } = default!;
         public DbSet<Timar_Miruna_lab2.Models.Author> Author { get; set; } = default!;
         public DbSet<Timar_Miruna_lab2.Models.Category> Category { get; set; } = default!;
+        public DbSet<BookCategory> BookCategory { get; set; } = default!;
+
     }
 }

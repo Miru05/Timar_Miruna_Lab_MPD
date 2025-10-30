@@ -2,58 +2,53 @@
 @model Timar_Miruna_lab2.Pages.Books.IndexModel
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Books";
 }
 
-<h1>Index</h1>
+<h1>Books</h1>
 
-<p>
-    <a asp-page="Create">Create New</a>
-</p>
+<form>
+    <p>
+        Title: <input type="text" name="searchString" value="@Model.SearchString" />
+        <input type="submit" value="Search" class="btn btn-primary" />
+        <a asp-page="./Index">Back to full list</a>
+    </p>
+</form>
+
 <table class="table">
     <thead>
         <tr>
-            <th>Book Title</th>
+            <th>
+                <a asp-page="./Index" asp-route-sortOrder="@Model.TitleSort">
+                    Title
+                </a>
+            </th>
             <th>Author</th>
-            <th>Price</th>
-            <th>Publishing Date</th>
             <th>Publisher</th>
-            <th>Author Full Name</th>
-            <th>Categories</th>
-
+            <th>
+                <a asp-page="./Index" asp-route-sortOrder="@Model.DateSort">
+                    Publishing Date
+                </a>
+            </th>
+            <th>Price</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model.BookD.Books) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Title)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Author.FirstName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Price)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.PublishingDate)
-            </td>
-            <td>@item.Publisher?.PublisherName</td>
-            <td>@(item.Author != null ? item.Author.FirstName + " " + item.Author.LastName : "")</td>
-             <td>
-                 @foreach (var category in item.BookCategories)
-                 {
-                    @category.Category.CategoryName <br />
-                 }
-             </td>
-
-            <td>
-                <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
-                <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
-                <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model.Book)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Author?.FullName</td>
+                <td>@item.Publisher?.PublisherName</td>
+                <td>@item.PublishingDate.ToShortDateString()</td>
+                <td>@item.Price</td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>

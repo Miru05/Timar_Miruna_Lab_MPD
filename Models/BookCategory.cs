@@ -1,4 +1,4 @@
-﻿using Timar_Miruna_Lab2.Models;
+﻿using Timar_Miruna_lab2.Models;
 
 namespace Timar_Miruna_lab2.Models
 {
